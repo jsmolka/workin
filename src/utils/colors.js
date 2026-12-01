@@ -26,6 +26,10 @@ class Color {
   get rgb() {
     return `rgb(${this.r}, ${this.g}, ${this.b})`;
   }
+
+  [Symbol.toPrimitive](hint) {
+    return hint === 'number' ? this.int : this.hex;
+  }
 }
 
 export const colors = Object.freeze({

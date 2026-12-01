@@ -15,6 +15,10 @@ export function lerp(x, y, ratio) {
   return x + ratio * (y - x);
 }
 
+export function mapRange(value, inMin, inMax, outMin, outMax) {
+  return lerp(outMin, outMax, clamp((value - inMin) / (inMax - inMin), 0, 1));
+}
+
 export function nearestMultipleOf(x, step) {
   return Math.round(x / step) * step;
 }
