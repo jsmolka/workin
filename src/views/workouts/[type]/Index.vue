@@ -51,7 +51,7 @@ import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useWorkoutsStore } from '@/stores/workouts';
-import { makeNaturalComparer, makeNumericComparer } from '@/utils/sorting';
+import { compareNatural, compareNumeric } from '@/utils/sorting';
 import Workout from '@/views/workouts/[type]/Workout.vue';
 import { PhPlus } from '@phosphor-icons/vue';
 import { useSwipe } from '@vueuse/core';
@@ -71,8 +71,9 @@ const items = computed(() => {
   const items = workouts[props.type].map((workout, index) => ({ workout, index, id: nanoid() }));
   if (props.type !== 'standard') {
     items.sort(
-      makeNaturalComparer(({ workout }) => workout.name) ||
-        makeNumericComparer(({ workout }) => workout.seconds),
+      (a, b) =>
+        compareNatural(a.workout.name, b.workout.name) ||
+        compareNumeric(a.workout.seconds, b.workout.seconds),
     );
   }
   return items;
