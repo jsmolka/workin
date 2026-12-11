@@ -28,7 +28,7 @@
 @reference "@/main.css";
 
 .container {
-  @apply max-w-screen-sm;
+  @apply max-w-screen-xl;
   @apply mx-auto;
 }
 </style>

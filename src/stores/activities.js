@@ -1,8 +1,10 @@
 import { Activity } from '@/modules/activity';
+import { useActivityStore } from '@/stores/activity';
+import { useWorkoutsStore } from '@/stores/workouts';
 import { deserialize, serialize } from '@/utils/persist';
 import { get, set } from '@/utils/store';
 import { watchIgnorable } from '@vueuse/core';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { shallowRef, triggerRef } from 'vue';
 
 export const useActivitiesStore = defineStore('activities', () => {
@@ -23,6 +25,12 @@ export const useActivitiesStore = defineStore('activities', () => {
   const fromJson = (data) => {
     if (data != null && data.version != null) {
       activities.value = migrate(data).map((activity) => deserialize(Activity, activity));
+
+      const { activity } = storeToRefs(useActivityStore());
+      const { custom } = storeToRefs(useWorkoutsStore());
+      activity.value = new Activity();
+      activity.value.workout = custom.value[0];
+      activity.value.records = activities.value[1].records.slice(0, 1260);
     }
   };
 

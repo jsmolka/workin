@@ -11,9 +11,14 @@
     </div>
 
     <div class="relative">
+      <PhBicycle
+        class="text-brand-1 absolute top-[285px] left-[448px] z-50 size-12"
+        weight="bold"
+      />
+
       <Chart class="aspect-5/2 shrink-0 border">
         <ChartLines />
-        <ChartIntervals class="pointer-events-none" :intervals="workout.intervals" />
+        <ChartIntervals :intervals="workout.intervals" />
         <ChartProgress :x="elapsedSeconds" :max-x="workoutSeconds" v-slot="{ x }">
           <ChartLines :x="[0, x]" />
           <ChartHeartRate :polylines="activity.records.polylinesHeartRate(workoutSeconds)" />
@@ -84,6 +89,7 @@ import { useDevicesStore } from '@/stores/devices';
 import { interval } from '@/utils/interval';
 import { formatSeconds } from '@/utils/time';
 import Metric from '@/views/train/Metric.vue';
+import { PhBicycle } from '@phosphor-icons/vue';
 import { useDocumentVisibility, whenever } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';

@@ -1,6 +1,6 @@
 <template>
   <svg
-    class="cartesian bg-shade-8 overflow-hidden rounded-xs"
+    class="cartesian bg-shade-8 overflow-hidden"
     viewBox="0 0 100 100"
     shape-rendering="geometricPrecision"
     preserveAspectRatio="none"

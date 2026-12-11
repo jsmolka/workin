@@ -10,6 +10,30 @@
       @click="selectedIndex = selectedIndex !== index ? index : null"
     />
   </g>
+  <g>
+    <template v-for="({ x, width, height }, index) in rectangles(intervals)">
+      <Rect
+        v-if="index === 13 || index === 17 || index === 21"
+        v-percent:x="x"
+        v-percent:y="1 - 2 * height"
+        v-percent:width="width"
+        v-percent:height="2 * height"
+        class="cursor-pointer"
+        :class="index === selectedIndex ? 'fill-brand-2' : 'fill-brand-2'"
+        @click="selectedIndex = selectedIndex !== index ? index : null"
+      />
+      <Rect
+        v-else
+        v-percent:x="x"
+        v-percent:y="1 - 0.25"
+        v-percent:width="width"
+        v-percent:height="0.25"
+        class="cursor-pointer"
+        :class="index === selectedIndex ? 'fill-brand-2' : 'fill-brand-2'"
+        @click="selectedIndex = selectedIndex !== index ? index : null"
+      />
+    </template>
+  </g>
 </template>
 
 <script setup>
