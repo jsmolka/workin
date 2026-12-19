@@ -38,6 +38,10 @@ export const router = createRouter({
       ],
     },
     {
+      path: '/lacto',
+      component: () => import('@/views/lacto/Index.vue'),
+    },
+    {
       path: '/workouts',
       redirect: '/workouts/standard',
       children: [

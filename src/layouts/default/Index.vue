@@ -12,6 +12,7 @@
             { text: 'Train', route: '/train' },
             { text: 'Workouts', route: '/workouts' },
             { text: 'Activities', route: '/activities' },
+            { text: 'Lacto', route: '/lacto' },
             { text: 'Settings', route: '/settings' },
           ]"
           class="bg-shade-7 hover:bg-shade-6 focus-visible:bg-shade-6 router-link-active:bg-shade-5 router-link-active:border-t-brand-3 cursor-pointer border-y-4 border-transparent p-2 text-center select-none focus-visible:ring-0"
