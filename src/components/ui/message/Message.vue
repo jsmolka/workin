@@ -6,7 +6,7 @@
     <div
       :class="
         cn(
-          'max-w-[85%] rounded-xs px-2 py-1.5 leading-relaxed hyphens-auto whitespace-pre-wrap',
+          'max-w-[90%] rounded-xs px-2 py-1.5 leading-relaxed hyphens-auto whitespace-pre-wrap',
           role === 'user' ? 'bg-brand-3 text-shade-8' : 'bg-shade-7 text-shade-2',
           props.class,
         )

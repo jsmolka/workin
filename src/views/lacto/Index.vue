@@ -23,7 +23,7 @@ const messages = ref(
       {
         id: 3,
         role: 'assistant',
-        text: "Ah, the classic pre-workout ailment. If you're genuinely sick, stay off the bike and rest. If you're merely tired, thirty easy minutes beat another hour of self-pity. Be honest: are you unwell or just unmotivated?",
+        text: "Ah, the classic pre-workout ailment. If you're genuinely sick, stay off the bike and rest. If you're merely tired, thirty minutes easy beat another hour of self-pity. Be honest: are you unwell or just unmotivated?",
       },
       { id: 4, role: 'user', text: 'Unmotivated...' },
       {
@@ -38,7 +38,13 @@ const messages = ref(
       {
         id: 3,
         role: 'assistant',
-        text: "Faster. Groundbreaking. Nobody has ever wanted that before. Still, there's hope: your legs work, they just need a worthy cause. Two interval sessions a week, easy rides in between, and sleep treated with the seriousness of a full-time job. I'll draw up the plan, but even the best plan can't pedal for you.",
+        text: "Faster. Groundbreaking. Nobody has ever wanted that before. Your legs work, they just need a worthy cause. Two interval sessions a week, easy rides in between, and sleep treated with the seriousness of a full-time job. I'll draw up the plan, but it can't pedal for you.",
+      },
+      { id: 4, role: 'user', text: 'That sounds hard :(' },
+      {
+        id: 5,
+        role: 'assistant',
+        text: "It is hard. That's the whole point. But it's two sessions, not a lifestyle. Start with one this week, and I'll pretend to be impressed.",
       },
     ],
   ][messageIndex],
