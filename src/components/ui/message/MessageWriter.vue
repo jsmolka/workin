@@ -1,44 +1,33 @@
 <template>
   <form
-    class="bg-shade-8 border-shade-6 flex flex-col gap-2 rounded-xs border p-2"
+    class="bg-shade-8 border-shade-6 flex items-center gap-2 rounded-full border p-1 pl-3"
     @submit.prevent="submit"
   >
     <label class="sr-only" for="message-writer-input">Your message</label>
-    <textarea
+    <input
       id="message-writer-input"
       v-model="draft"
-      class="placeholder:text-shade-3 text-shade-2 max-h-40 min-h-12 w-full resize-none bg-transparent leading-relaxed outline-none"
+      class="placeholder:text-shade-3 text-shade-2 min-w-0 flex-1 bg-transparent leading-relaxed outline-none"
       placeholder="Write a message…"
-      rows="2"
-      @keydown.enter.exact.prevent="submit"
+      type="text"
+      autocomplete="off"
     />
-    <div class="flex items-center justify-between">
-      <Button
-        type="button"
-        variant="secondary"
-        size="icon"
-        class="rounded-full"
-        aria-label="Add attachment"
-      >
-        <PhPlus class="size-4" aria-hidden="true" />
-      </Button>
-      <Button
-        type="submit"
-        size="icon"
-        class="rounded-full"
-        :disabled="!draft.trim()"
-        aria-label="Send message"
-      >
-        <PhArrowUp class="size-4" aria-hidden="true" />
-      </Button>
-    </div>
-    <p class="sr-only">Press Enter to send, or Shift+Enter for a new line.</p>
+    <Button
+      type="submit"
+      size="icon"
+      :variant="draft.trim() ? 'default' : 'ghost'"
+      class="rounded-full"
+      :disabled="!draft.trim()"
+      aria-label="Send message"
+    >
+      <PhArrowUp class="size-4" aria-hidden="true" />
+    </Button>
   </form>
 </template>
 
 <script setup>
 import { Button } from '@/components/ui/button';
-import { PhArrowUp, PhPlus } from '@phosphor-icons/vue';
+import { PhArrowUp } from '@phosphor-icons/vue';
 
 const draft = defineModel({ type: String, default: '' });
 const emit = defineEmits(['submit']);
