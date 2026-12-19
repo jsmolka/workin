@@ -14,7 +14,7 @@
 import { Message, MessageScroller, MessageWriter } from '@/components/ui/message';
 import { ref } from 'vue';
 
-const messageIndex = 1;
+const messageIndex = 0;
 const messages = ref(
   [
     [
@@ -23,7 +23,13 @@ const messages = ref(
       {
         id: 3,
         role: 'assistant',
-        text: "Ah, the classic pre-workout ailment. Truly a medical mystery. If you're genuinely sick, stay off the bike and let your body rest. If you're merely tired, thirty minutes easy will do more for you than another hour of self-pity. Be honest with me: are you unwell or just unmotivated?",
+        text: "Ah, the classic pre-workout ailment. If you're genuinely sick, stay off the bike and rest. If you're merely tired, thirty easy minutes beat another hour of self-pity. Be honest: are you unwell or just unmotivated?",
+      },
+      { id: 4, role: 'user', text: 'Unmotivated...' },
+      {
+        id: 5,
+        role: 'assistant',
+        text: "Unmotivated, how original. Good news: motivation is overrated. Just clip in and I'll handle the rest.",
       },
     ],
     [
